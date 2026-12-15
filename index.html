@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>价格看板</title>
+<style>
+  :root{
+    --bg:#0b0b0f; --card:#17171c; --card2:#1f1f26; --line:#2c2c35;
+    --txt:#f2f2f7; --dim:#8e8e99; --accent:#0a84ff; --ok:#30d158; --warn:#ff9f0a; --bad:#ff453a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC",system-ui,sans-serif;
+    padding:max(16px,env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));}
+  .top{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 14px}
+  h1{font-size:22px;margin:0;letter-spacing:-.3px}
+  .stamp{color:var(--dim);font-size:12px;text-align:right;line-height:1.3}
+  .stats{display:flex;gap:8px;margin:0 2px 16px}
+  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .stat b{display:block;font-size:19px;letter-spacing:-.2px}
+  .stat span{color:var(--dim);font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  header{display:flex;align-items:center;gap:11px;padding:13px 14px}
+  .icon{width:44px;height:44px;border-radius:11px;flex:0 0 44px;object-fit:cover;background:var(--card2)}
+  .icon.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2b2b33,#3a3a44);color:#8e8e99;font-size:19px;font-weight:600;border-radius:11px}
+  .meta{min-width:0;flex:1}
+  h2{font-size:15px;margin:0;font-weight:600;letter-spacing:-.2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{color:var(--dim);font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pricing{text-align:right;flex:0 0 auto}
+  .price{font-size:19px;font-weight:650;letter-spacing:-.4px;color:var(--ok)}
+  .price.free{color:var(--accent);font-size:16px}
+  .price.err{color:var(--bad);font-size:13px;font-weight:600}
+  .proceeds{display:block;color:var(--dim);font-size:11px;margin-top:1px}
+  .usd{color:var(--dim);font-size:12px;font-weight:500;margin-right:5px;letter-spacing:0}
+  .basemark{display:inline-block;margin-right:6px;padding:1px 5px;border-radius:4px;background:rgba(255,159,10,.14);color:#c98108;font-size:10px;font-weight:600;vertical-align:2px}
+  .price .usd{font-size:12px}
+  .items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .items li{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.045)}
+  .items li:last-child{border-bottom:none}
+  .nm{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tag{flex:0 0 auto;font-size:10.5px;color:var(--dim);border:1px solid var(--line);
+    border-radius:6px;padding:1.5px 5px}
+  .tag.warn{color:var(--warn);border-color:rgba(255,159,10,.45)}
+  .tag.bad{color:var(--bad);border-color:rgba(255,69,58,.45)}
+  .amt{flex:0 0 auto;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+  .empty{margin:0;padding:12px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+  .empty.err{color:var(--bad)}
+  .plan{margin:0;padding:8px 14px;border-top:1px solid rgba(255,255,255,.045);
+    color:var(--warn);font-size:12px;line-height:1.5}
+  .plan b{font-weight:600;margin-right:6px;color:#d99a2b}
+  .alerts{background:rgba(255,159,10,.07);border:1px solid rgba(255,159,10,.28);
+    border-radius:16px;padding:11px 13px;margin:0 0 14px}
+  .alerts h3{margin:0 0 7px;font-size:12.5px;font-weight:600;color:var(--warn);letter-spacing:.2px}
+  .alerts ul{list-style:none;margin:0;padding:0}
+  .alerts li{display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.5;padding:4px 0}
+  .alerts li+li{border-top:1px solid rgba(255,159,10,.14)}
+  .alerts .k{color:var(--dim);font-size:11.5px}
+  .alerts .v{color:#e8c07d}
+  .tag.offer{color:var(--ok);border-color:rgba(48,209,88,.45)}
+  footer{color:var(--dim);font-size:11.5px;text-align:center;margin:18px 6px 0;line-height:1.7}
+  a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>价格看板</h1>
+    <div class="stamp">12-19 22:38 更新<br>App Store Connect</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>App</span></div>
+    <div class="stat"><b>8</b><span>内购</span></div>
+    <div class="stat"><b>15</b><span>订阅</span></div>
+  </div>
+  <section class="alerts"><h3>限免 · 调价 · 首购优惠</h3><ul><li><span class="k">ToneCurve</span><span class="v">现价 免费（至 12-21） → 12-21 起 ¥8</span></li><li><span class="k">ToneCurve · 周会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">ToneCurve · 年会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">ToneCurve · 月会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">ColorBoom · 周会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">ColorBoom · 年会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">ColorBoom · 月会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">两仪相机 · 周会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">两仪相机 · 年会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">两仪相机 · 月会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">拍画片 · 周会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">拍画片 · 年会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">拍画片 · 月会员</span><span class="v">首购免费 3 天</span></li><li><span class="k">留白壁纸</span><span class="v">现价 免费（至 12-21） → 12-21 起 ¥18</span></li><li><span class="k">留白壁纸 · Vano Pro 周付</span><span class="v">首购免费 3 天</span></li><li><span class="k">留白壁纸 · Vano Pro 年度</span><span class="v">首购免费 3 天</span></li><li><span class="k">留白壁纸 · Vano Pro 月度</span><span class="v">首购免费 3 天</span></li></ul></section>
+  
+    <section class="card">
+      <header>
+        <img class="icon" src="icons/com.qingshan.curvestudio.png" alt="" loading="lazy">
+        <div class="meta">
+          <h2>ToneCurve - 曲线调色</h2>
+          <div class="sub">com.qingshan.curvestudio</div>
+        </div>
+        <div class="pricing"><span class="price free">免费</span></div>
+      </header>
+      <p class="plan"><b>价格计划</b>现价 免费（至 12-21） → 12-21 起 ¥8</p>
+      <ul class="items"><li><span class="nm">周会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·周</span><span class="amt">¥5</span></li><li><span class="nm">月会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·月</span><span class="amt">¥8</span></li><li><span class="nm">年会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·年</span><span class="amt">¥38</span></li><li><span class="nm">Tip Coffee</span><span class="tag">打赏</span><span class="amt">¥6</span></li><li><span class="nm">Tip Cake</span><span class="tag">打赏</span><span class="amt">¥12</span></li><li><span class="nm">Tip Meal</span><span class="tag">打赏</span><span class="amt">¥25</span></li><li><span class="nm">永久会员</span><span class="tag">买断</span><span class="amt">¥48</span></li></ul>
+    </section>
+    <section class="card">
+      <header>
+        <img class="icon" src="icons/com.qingshan.tonestudio.png" alt="" loading="lazy">
+        <div class="meta">
+          <h2>ColorBoom - 1000+ 款胶片滤镜</h2>
+          <div class="sub">com.qingshan.tonestudio</div>
+        </div>
+        <div class="pricing"><span class="price free">免费</span></div>
+      </header>
+      
+      <ul class="items"><li><span class="nm">周会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·周</span><span class="amt">¥3</span></li><li><span class="nm">月会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·月</span><span class="amt">¥8</span></li><li><span class="nm">年会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·年</span><span class="amt">¥18</span></li><li><span class="nm">永久会员</span><span class="tag">买断</span><span class="amt">¥28</span></li></ul>
+    </section>
+    <section class="card">
+      <header>
+        <img class="icon" src="icons/com.qingshan.twocam.png" alt="" loading="lazy">
+        <div class="meta">
+          <h2>两仪相机 - 双摄同拍</h2>
+          <div class="sub">com.qingshan.twocam</div>
+        </div>
+        <div class="pricing"><span class="price free">免费</span></div>
+      </header>
+      
+      <ul class="items"><li><span class="nm">周会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·周</span><span class="amt">¥3</span></li><li><span class="nm">月会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·月</span><span class="amt">¥5</span></li><li><span class="nm">年会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·年</span><span class="amt">¥8</span></li><li><span class="nm">永久会员</span><span class="tag">买断</span><span class="amt">¥12</span></li></ul>
+    </section>
+    <section class="card">
+      <header>
+        <img class="icon" src="icons/com.qingshan.paika.png" alt="" loading="lazy">
+        <div class="meta">
+          <h2>拍画片</h2>
+          <div class="sub">com.qingshan.paika</div>
+        </div>
+        <div class="pricing"><span class="price">¥18</span><span class="proceeds">到账 ¥12.38</span></div>
+      </header>
+      
+      <ul class="items"><li><span class="nm">周会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·周</span><span class="amt">¥3</span></li><li><span class="nm">月会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·月</span><span class="amt">¥6</span></li><li><span class="nm">年会员<span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·年</span><span class="amt">¥9</span></li><li><span class="nm">永久会员</span><span class="tag">买断</span><span class="amt">¥12</span></li></ul>
+    </section>
+    <section class="card">
+      <header>
+        <img class="icon" src="icons/com.wallkit.lockwallpaper.png" alt="" loading="lazy">
+        <div class="meta">
+          <h2>留白壁纸 - 锁屏壁纸</h2>
+          <div class="sub">com.wallkit.lockwallpaper</div>
+        </div>
+        <div class="pricing"><span class="price free">免费</span></div>
+      </header>
+      <p class="plan"><b>价格计划</b>现价 免费（至 12-21） → 12-21 起 ¥18</p>
+      <ul class="items"><li><span class="nm">Vano Pro 周付<span class="tag warn">审核中</span><span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·周</span><span class="amt">¥3</span></li><li><span class="nm">Vano Pro 月度<span class="tag warn">审核中</span><span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·月</span><span class="amt">¥5</span></li><li><span class="nm">Vano Pro 年度<span class="tag warn">审核中</span><span class="tag offer">首购免费 3 天</span></span><span class="tag">订阅·年</span><span class="amt">¥7</span></li><li><span class="nm">Vano Pro 永久</span><span class="tag">买断</span><span class="amt">¥9</span></li></ul>
+    </section>
+    <section class="card">
+      <header>
+        <img class="icon" src="icons/com.qingshan.dshmobile.png" alt="" loading="lazy">
+        <div class="meta">
+          <h2>Deepness</h2>
+          <div class="sub">com.qingshan.dshmobile</div>
+        </div>
+        <div class="pricing"><span class="price">¥6</span><span class="proceeds">到账 ¥4.13</span></div>
+      </header>
+      
+      <p class="empty">没有内购项</p>
+    </section>
+  <footer>价格为<strong>中国大陆区</strong>价（¥）；左侧灰色 $ 只出现在<strong>美国基准</strong>的项（App 价 / 内购）。<br>订阅的基准地区 ASC 接口不返回，故订阅只显示大陆区价。<br>「价格计划」＝ ASC 里预约的限免/调价时间表；「首购免费」＝ 订阅的新用户试用。<br>生成于 12-19 22:38</footer>
+</body>
+</html>
