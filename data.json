@@ -1,0 +1,530 @@
+{
+  "generatedAt": "2026-12-26T21:38:35+08:00",
+  "apps": [
+    {
+      "id": "6838776764",
+      "name": "ToneCurve - 曲线调色",
+      "bundleId": "com.qingshan.curvestudio",
+      "price": {
+        "amount": "28.0",
+        "currency": "CNY",
+        "territory": "CHN",
+        "isFree": false,
+        "proceeds": "19.25",
+        "usd": "3.99",
+        "base": "CHN"
+      },
+      "iap": [
+        {
+          "name": "Tip Cake",
+          "productId": "com.qingshan.curvestudio.tip.cake",
+          "type": "CONSUMABLE",
+          "amount": "12.0",
+          "currency": "CNY",
+          "proceeds": "8.25",
+          "usd": "1.99",
+          "base": "CHN"
+        },
+        {
+          "name": "Tip Coffee",
+          "productId": "com.qingshan.curvestudio.tip.coffee",
+          "type": "CONSUMABLE",
+          "amount": "6.0",
+          "currency": "CNY",
+          "proceeds": "4.13",
+          "usd": "0.99",
+          "base": "CHN"
+        },
+        {
+          "name": "Tip Meal",
+          "productId": "com.qingshan.curvestudio.tip.meal",
+          "type": "CONSUMABLE",
+          "amount": "25.0",
+          "currency": "CNY",
+          "proceeds": "17.19",
+          "usd": "3.99",
+          "base": "CHN"
+        },
+        {
+          "name": "永久会员",
+          "productId": "com.qingshan.curvestudio.pro.lifetime",
+          "type": "NON_CONSUMABLE",
+          "amount": "48.0",
+          "currency": "CNY",
+          "proceeds": "33.01",
+          "usd": "6.99",
+          "base": "CHN"
+        }
+      ],
+      "subs": [
+        {
+          "name": "周会员",
+          "productId": "com.qingshan.curvestudio.pro.weekly",
+          "period": "ONE_WEEK",
+          "state": "APPROVED",
+          "group": "ToneCurve Pro",
+          "amount": "6.0",
+          "currency": "CNY",
+          "proceeds": "4.13",
+          "usd": "1.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-18",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "年会员",
+          "productId": "com.qingshan.curvestudio.pro.yearly",
+          "period": "ONE_YEAR",
+          "state": "APPROVED",
+          "group": "ToneCurve Pro",
+          "amount": "38.0",
+          "currency": "CNY",
+          "proceeds": "26.13",
+          "usd": "4.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-18",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "月会员",
+          "productId": "com.qingshan.curvestudio.pro.monthly",
+          "period": "ONE_MONTH",
+          "state": "APPROVED",
+          "group": "ToneCurve Pro",
+          "amount": "18.0",
+          "currency": "CNY",
+          "proceeds": "12.38",
+          "usd": "2.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-18",
+              "end": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "plan": [],
+      "planSegs": [],
+      "icon": "com.qingshan.curvestudio.png"
+    },
+    {
+      "id": "6837351471",
+      "name": "ColorBoom - 1000+ 款胶片滤镜",
+      "bundleId": "com.qingshan.tonestudio",
+      "price": {
+        "amount": "0.0",
+        "currency": "CNY",
+        "territory": "CHN",
+        "isFree": true,
+        "proceeds": "0.0",
+        "usd": null,
+        "base": "CHN"
+      },
+      "iap": [
+        {
+          "name": "永久会员",
+          "productId": "com.qingshan.tonestudio.pro.lifetime",
+          "type": "NON_CONSUMABLE",
+          "amount": "28.0",
+          "currency": "CNY",
+          "proceeds": "19.25",
+          "usd": "3.99",
+          "base": "CHN"
+        }
+      ],
+      "subs": [
+        {
+          "name": "周会员",
+          "productId": "com.qingshan.tonestudio.pro.weekly",
+          "period": "ONE_WEEK",
+          "state": "APPROVED",
+          "group": "ColorBoom Pro",
+          "amount": "3.0",
+          "currency": "CNY",
+          "proceeds": "2.06",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-15",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "年会员",
+          "productId": "com.qingshan.tonestudio.pro.yearly",
+          "period": "ONE_YEAR",
+          "state": "APPROVED",
+          "group": "ColorBoom Pro",
+          "amount": "18.0",
+          "currency": "CNY",
+          "proceeds": "12.38",
+          "usd": "2.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-15",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "月会员",
+          "productId": "com.qingshan.tonestudio.pro.monthly",
+          "period": "ONE_MONTH",
+          "state": "APPROVED",
+          "group": "ColorBoom Pro",
+          "amount": "8.0",
+          "currency": "CNY",
+          "proceeds": "5.5",
+          "usd": "1.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-15",
+              "end": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "plan": [],
+      "planSegs": [],
+      "icon": "com.qingshan.tonestudio.png"
+    },
+    {
+      "id": "6836654378",
+      "name": "两仪相机 - 双摄同拍",
+      "bundleId": "com.qingshan.twocam",
+      "price": {
+        "amount": "0.0",
+        "currency": "CNY",
+        "territory": "CHN",
+        "isFree": true,
+        "proceeds": "0.0",
+        "usd": null,
+        "base": "CHN"
+      },
+      "iap": [
+        {
+          "name": "永久会员",
+          "productId": "com.qingshan.twocam.pro.lifetime",
+          "type": "NON_CONSUMABLE",
+          "amount": "12.0",
+          "currency": "CNY",
+          "proceeds": "8.25",
+          "usd": "1.99",
+          "base": "CHN"
+        }
+      ],
+      "subs": [
+        {
+          "name": "周会员",
+          "productId": "com.qingshan.twocam.pro.weekly",
+          "period": "ONE_WEEK",
+          "state": "APPROVED",
+          "group": "两仪相机会员",
+          "amount": "3.0",
+          "currency": "CNY",
+          "proceeds": "2.06",
+          "usd": "0.49",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-13",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "年会员",
+          "productId": "com.qingshan.twocam.pro.yearly",
+          "period": "ONE_YEAR",
+          "state": "APPROVED",
+          "group": "两仪相机会员",
+          "amount": "8.0",
+          "currency": "CNY",
+          "proceeds": "5.5",
+          "usd": "1.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-13",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "月会员",
+          "productId": "com.qingshan.twocam.pro.monthly",
+          "period": "ONE_MONTH",
+          "state": "APPROVED",
+          "group": "两仪相机会员",
+          "amount": "5.0",
+          "currency": "CNY",
+          "proceeds": "3.44",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-13",
+              "end": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "plan": [],
+      "planSegs": [],
+      "icon": "com.qingshan.twocam.png"
+    },
+    {
+      "id": "6847223844",
+      "name": "拍画片-手表拍卡&童年玩具",
+      "bundleId": "com.qingshan.paika",
+      "price": {
+        "amount": "18.0",
+        "currency": "CNY",
+        "territory": "CHN",
+        "isFree": false,
+        "proceeds": "12.38",
+        "usd": "2.99",
+        "base": "CHN"
+      },
+      "iap": [
+        {
+          "name": "永久会员",
+          "productId": "com.qingshan.paika.pro.lifetime",
+          "type": "NON_CONSUMABLE",
+          "amount": "12.0",
+          "currency": "CNY",
+          "proceeds": "8.25",
+          "usd": "1.99",
+          "base": "CHN"
+        }
+      ],
+      "subs": [
+        {
+          "name": "周会员",
+          "productId": "com.qingshan.paika.pro.weekly",
+          "period": "ONE_WEEK",
+          "state": "APPROVED",
+          "group": "Paika Pro",
+          "amount": "3.0",
+          "currency": "CNY",
+          "proceeds": "2.06",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-19",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "年会员",
+          "productId": "com.qingshan.paika.pro.yearly",
+          "period": "ONE_YEAR",
+          "state": "APPROVED",
+          "group": "Paika Pro",
+          "amount": "9.0",
+          "currency": "CNY",
+          "proceeds": "6.19",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-19",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "月会员",
+          "productId": "com.qingshan.paika.pro.monthly",
+          "period": "ONE_MONTH",
+          "state": "APPROVED",
+          "group": "Paika Pro",
+          "amount": "6.0",
+          "currency": "CNY",
+          "proceeds": "4.13",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-19",
+              "end": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "plan": [],
+      "planSegs": [],
+      "icon": "com.qingshan.paika.png"
+    },
+    {
+      "id": "6837245436",
+      "name": "留白壁纸 - 锁屏壁纸",
+      "bundleId": "com.wallkit.lockwallpaper",
+      "price": {
+        "amount": "0.0",
+        "currency": "CNY",
+        "territory": "CHN",
+        "isFree": true,
+        "proceeds": "0.0",
+        "usd": null,
+        "base": "CHN"
+      },
+      "iap": [
+        {
+          "name": "Vano Pro 永久",
+          "productId": "com.wallkit.lockwallpaper.pro",
+          "type": "NON_CONSUMABLE",
+          "amount": "9.0",
+          "currency": "CNY",
+          "proceeds": "6.19",
+          "usd": "1.29",
+          "base": "CHN"
+        }
+      ],
+      "subs": [
+        {
+          "name": "Vano Pro 周付",
+          "productId": "com.wallkit.lockwallpaper.pro.weekly",
+          "period": "ONE_WEEK",
+          "state": "APPROVED",
+          "group": "Vano Pro",
+          "amount": "3.0",
+          "currency": "CNY",
+          "proceeds": "2.06",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-18",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "Vano Pro 年度",
+          "productId": "com.wallkit.lockwallpaper.pro.yearly",
+          "period": "ONE_YEAR",
+          "state": "APPROVED",
+          "group": "Vano Pro",
+          "amount": "7.0",
+          "currency": "CNY",
+          "proceeds": "4.81",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-18",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "Vano Pro 月度",
+          "productId": "com.wallkit.lockwallpaper.pro.monthly",
+          "period": "ONE_MONTH",
+          "state": "APPROVED",
+          "group": "Vano Pro",
+          "amount": "5.0",
+          "currency": "CNY",
+          "proceeds": "3.44",
+          "usd": "0.99",
+          "base": null,
+          "offers": [
+            {
+              "kind": "introductory",
+              "mode": "FREE_TRIAL",
+              "text": "首购免费 3 天",
+              "start": "2026-12-18",
+              "end": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "plan": [],
+      "planSegs": [],
+      "icon": "com.wallkit.lockwallpaper.png"
+    },
+    {
+      "id": "6839419218",
+      "name": "Deepness",
+      "bundleId": "com.qingshan.dshmobile",
+      "price": {
+        "amount": "6.0",
+        "currency": "CNY",
+        "territory": "CHN",
+        "isFree": false,
+        "proceeds": "4.13",
+        "usd": "0.99",
+        "base": "CHN"
+      },
+      "iap": [],
+      "subs": [],
+      "error": null,
+      "plan": [],
+      "planSegs": [],
+      "icon": "com.qingshan.dshmobile.png"
+    }
+  ]
+}
